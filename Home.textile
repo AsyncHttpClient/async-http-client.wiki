@@ -1,1 +1,1 @@
-"Javadoc":/AsyncHttpClient/async-http-client/wiki/JavaDoc-1.5.0/
+"Javadoc":/AsyncHttpClient/async-http-client/wiki/JavaDoc-1.5.0/index.html
