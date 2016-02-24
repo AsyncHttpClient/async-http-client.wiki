@@ -1,1 +1,1 @@
-"Javadoc":http://asynchttpclient.github.com/async-http-client/apidocs/index.html
+"Javadoc":http://www.javadoc.io/doc/com.ning/async-http-client/
