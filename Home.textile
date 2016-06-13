@@ -1,1 +1,1 @@
-"Javadoc":http://www.javadoc.io/doc/com.ning/async-http-client/
+"Javadoc":http://www.javadoc.io/doc/org.asynchttpclient/async-http-client/
