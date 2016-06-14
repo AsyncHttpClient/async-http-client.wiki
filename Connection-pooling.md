@@ -4,6 +4,8 @@ The default ChannelPool is [DefaultChannelPool](https://static.javadoc.io/org.as
 
 Optionally, connection pool behaviour can be configured via [DefaultAsyncHttpClientConfig.Builder](https://static.javadoc.io/org.asynchttpclient/async-http-client/2.0.5/org/asynchttpclient/DefaultAsyncHttpClientConfig.Builder.html):
 ```
+import static org.asynchttpclient.Dsl.*;
+
 AsyncHttpClient http = asyncHttpClient(config()
     .setMaxConnections(500)
     .setMaxConnectionsPerHost(200)
