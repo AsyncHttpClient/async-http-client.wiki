@@ -3,7 +3,8 @@ async-http-client supports [HTTP persistent connections](https://en.wikipedia.or
 The default ChannelPool is [DefaultChannelPool](https://static.javadoc.io/org.asynchttpclient/async-http-client/2.0.5/org/asynchttpclient/netty/channel/DefaultChannelPool.html).
 
 Optionally, connection pool behaviour can be configured via `AsyncHttpClientConfig`:
-```
+
+```java
 import static org.asynchttpclient.Dsl.*;
 
 AsyncHttpClient http = asyncHttpClient(config()
@@ -23,7 +24,10 @@ By default, DefaultChannelPool will lease connections on a [Last In, First Out](
 * by leasing recently-used connections, there's less chance the leased connections are closed, or are in the process of being closed
 
 Alternatively, some users may prefer to keep an artificially large number of connections, for example, to be able to handle bursty load. This can be achieved by configuring DefaultChannelPool to lease connections a [First In, First Out](https://en.wikipedia.org/wiki/FIFO_(computing_and_electronics)) basis:
-```
+
+```java
+import static org.asynchttpclient.Dsl.*;
+
 HashedWheelTimer timer = new HashedWheelTimer();
 timer.start();
 ChannelPool pool = new DefaultChannelPool(60000, -1, DefaultChannelPool.PoolLeaseStrategy.FIFO, timer);
