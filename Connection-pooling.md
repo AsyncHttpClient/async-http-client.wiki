@@ -2,7 +2,7 @@ async-http-client supports [HTTP persistent connections](https://en.wikipedia.or
 
 The default ChannelPool is [DefaultChannelPool](https://static.javadoc.io/org.asynchttpclient/async-http-client/2.0.5/org/asynchttpclient/netty/channel/DefaultChannelPool.html).
 
-Optionally, connection pool behaviour can be configured via configuration:
+Optionally, connection pool behaviour can be configured via `AsyncHttpClientConfig`:
 ```
 import static org.asynchttpclient.Dsl.*;
 
