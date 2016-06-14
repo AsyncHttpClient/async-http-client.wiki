@@ -30,7 +30,8 @@ import static org.asynchttpclient.Dsl.*;
 
 HashedWheelTimer timer = new HashedWheelTimer();
 timer.start();
-ChannelPool pool = new DefaultChannelPool(60000, -1, DefaultChannelPool.PoolLeaseStrategy.FIFO, timer);
+ChannelPool pool =
+  new DefaultChannelPool(60000, -1, DefaultChannelPool.PoolLeaseStrategy.FIFO, timer);
 AsyncHttpClient httpClient = asyncHttpClient(config()
     .setNettyTimer(timer)
     .setChannelPool(pool)
