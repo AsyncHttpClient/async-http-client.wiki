@@ -4,13 +4,12 @@ The default ChannelPool is [DefaultChannelPool](https://static.javadoc.io/org.as
 
 Optionally, connection pool behaviour can be configured via [DefaultAsyncHttpClientConfig.Builder](https://static.javadoc.io/org.asynchttpclient/async-http-client/2.0.5/org/asynchttpclient/DefaultAsyncHttpClientConfig.Builder.html):
 ```
-DefaultAsyncHttpClientConfig.Builder builder = new DefaultAsyncHttpClientConfig.Builder()
+AsyncHttpClient http = asyncHttpClient(config()
     .setMaxConnections(500)
     .setMaxConnectionsPerHost(200)
     .setPooledConnectionIdleTimeout(100)
     .setConnectionTtl(500)
-    .build();
-AsyncHttpClient http = new DefaultAsyncHttpClient(builder);
+);
 ```
 
 Default values can found in [ahc-default.properties](https://github.com/AsyncHttpClient/async-http-client/blob/master/client/src/main/resources/ahc-default.properties)
@@ -26,9 +25,8 @@ Alternatively, some users may prefer to keep an artificially large number of con
 HashedWheelTimer timer = new HashedWheelTimer();
 timer.start();
 ChannelPool pool = new DefaultChannelPool(60000, -1, DefaultChannelPool.PoolLeaseStrategy.FIFO, timer);
-DefaultAsyncHttpClientConfig httpCfg = new DefaultAsyncHttpClientConfig.Builder()
-    .setChannelPool(pool)
+AsyncHttpClient httpClient = asyncHttpClient(config()
     .setNettyTimer(timer)
-    .build();
-AsyncHttpClient httpClient = new DefaultAsyncHttpClient(httpCfg);
+    .setChannelPool(pool)
+);    
 ```
