@@ -23,7 +23,7 @@ By default, DefaultChannelPool will lease connections on a [Last In, First Out](
 * keeps the fewest number of connections active, thus allowing the remaining connections to be terminated via idle timeouts, thus conserving resources
 * by leasing recently-used connections, there's less chance the leased connections are closed, or are in the process of being closed
 
-Alternatively, some users may prefer to keep an artificially large number of connections, for example, to be able to handle bursty load. This can be achieved by configuring DefaultChannelPool to lease connections a [First In, First Out](https://en.wikipedia.org/wiki/FIFO_(computing_and_electronics)) basis:
+Alternatively, some users may prefer to keep an artificially large number of connections, for example, to be able to handle bursty load. This can be achieved by configuring DefaultChannelPool to lease connections on a [First In, First Out](https://en.wikipedia.org/wiki/FIFO_(computing_and_electronics)) basis:
 
 ```java
 import static org.asynchttpclient.Dsl.*;
