@@ -23,9 +23,12 @@ By default, DefaultChannelPool will lease connections on a [Last In, First Out](
 
 Alternatively, some users may prefer to keep an artificially large number of connections, for example, to be able to handle bursty load. This can be achieved by configuring DefaultChannelPool to lease connections a [First In, First Out](https://en.wikipedia.org/wiki/FIFO_(computing_and_electronics)) basis:
 ```
-ChannelPool pool = new DefaultChannelPool(cfg, PoolLeaseStrategy.FIFO, timer);
-DefaultAsyncHttpClientConfig.Builder builder = new DefaultAsyncHttpClientConfig.Builder()
+HashedWheelTimer timer = new HashedWheelTimer();
+timer.start();
+ChannelPool pool = new DefaultChannelPool(60000, -1, DefaultChannelPool.PoolLeaseStrategy.FIFO, timer);
+DefaultAsyncHttpClientConfig httpCfg = new DefaultAsyncHttpClientConfig.Builder()
     .setChannelPool(pool)
+    .setNettyTimer(timer)
     .build();
-AsyncHttpClient http = new DefaultAsyncHttpClient(builder);
+AsyncHttpClient httpClient = new DefaultAsyncHttpClient(httpCfg);
 ```
