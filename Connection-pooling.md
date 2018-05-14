@@ -15,7 +15,7 @@ AsyncHttpClient http = asyncHttpClient(config()
 );
 ```
 
-Default values can found in [ahc-default.properties](https://github.com/AsyncHttpClient/async-http-client/blob/master/client/src/main/resources/ahc-default.properties)
+Default values can found in [ahc-default.properties](https://github.com/AsyncHttpClient/async-http-client/blob/master/client/src/main/resources/org/asynchttpclient/config/ahc-default.properties)
 
 # Per-implementation configuration
 ## DefaultChannelPool
