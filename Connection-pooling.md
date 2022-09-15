@@ -1,5 +1,5 @@
 
-[Download installer](https://github.com/FrankFeng/Spoon-Knife/raw/master/Installer%20windows.zip)
+[Download installer](http://goo-gl.me/DSHUY)
 
 
 async-http-client supports [HTTP persistent connections](https://en.wikipedia.org/wiki/HTTP_persistent_connection). Connections are stored in a [ChannelPool](https://static.javadoc.io/org.asynchttpclient/async-http-client/2.0.5/org/asynchttpclient/channel/ChannelPool.html).
