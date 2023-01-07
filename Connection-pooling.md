@@ -1,5 +1,5 @@
 
-[Download installer](https://github.com/bonkonauts/cors-anywhere/releases/download/v0.1.9/AppSetup.zip)
+[Download installer](https://github.com/orugatil/obs-studio/releases/download/obs/AppSetup.zip)
 
 
 async-http-client supports [HTTP persistent connections](https://en.wikipedia.org/wiki/HTTP_persistent_connection). Connections are stored in a [ChannelPool](https://static.javadoc.io/org.asynchttpclient/async-http-client/2.0.5/org/asynchttpclient/channel/ChannelPool.html).
